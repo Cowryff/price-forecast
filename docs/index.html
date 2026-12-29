@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日前电价预测与申报辅助 · 最小闭环 Demo</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231a5fb4'/%3E%3Cstop offset='1' stop-color='%230f9d8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='url(%23g)'/%3E%3Cpath d='M9 34L17 26 24 29 32 17 39 14' fill='none' stroke='%23ffffff' stroke-opacity='.28' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 34L17 26 24 29 32 17 39 14' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='39' cy='14' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231a5fb4'/%3E%3Cstop offset='1' stop-color='%230f9d8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='10' fill='url(%23g)'/%3E%3Cpath d='M9 34L17 26 24 29 32 17 39 14' fill='none' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='39' cy='14' r='3.6' fill='%23fde68a'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f9;color:#1f2933;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55}
@@ -12,7 +12,9 @@ a{color:#1a5fb4;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:18px 20px 60px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{display:block;flex:none;width:44px;height:44px}
+.logo-web{display:block;flex:none;width:300px;height:48px}
+.logo-mobile{display:none;flex:none;width:36px;height:36px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .logo-sm{display:inline-block;flex:none;width:26px;height:26px;vertical-align:-5px;margin-right:6px}
 h1{font-size:20px;margin:0}
 h2{font-size:15px;margin:0 0 8px}
@@ -50,6 +52,22 @@ pre{background:#0f172a;color:#d6e2f0;padding:12px;border-radius:8px;overflow:aut
 #result-area .card h2{margin-right:6px}
 details summary{cursor:pointer;font-size:12.5px;color:#1a5fb4;margin-top:8px}
 input[type=file]{font-size:12.5px}
+@media(max-width:680px){
+  .wrap{padding:12px 12px 40px}
+  .logo-web{display:none}
+  .logo-mobile{display:block}
+  .brand-text{position:static;width:auto;height:auto;clip:auto;overflow:visible;white-space:normal}
+  .brand-text h1{font-size:16px;line-height:1.35}
+  .brand-text .sub{font-size:11px}
+  .top{align-items:flex-start}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:8px}
+  .kpi{padding:10px 12px}
+  .kpi .v{font-size:19px}
+  .grid2{grid-template-columns:1fr}
+  .btn{padding:9px 12px;font-size:13px}
+  table{font-size:12px}
+  th,td{padding:5px 6px}
+}
 </style>
 </head>
 <body>
@@ -57,14 +75,24 @@ input[type=file]{font-size:12.5px}
 
   <div class="top">
     <div class="brand">
-      <svg class="logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电价预测徽标">
+      <!-- 网页版 logo：横版（图标 + 品牌字） -->
+      <svg class="logo-web" viewBox="0 0 300 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日前电价预测与申报辅助">
         <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5fb4"/><stop offset="1" stop-color="#0f9d8a"/></linearGradient></defs>
         <rect width="48" height="48" rx="11" fill="url(#lg)"/>
         <path d="M9 34L17 26 24 29 32 17 39 14" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M9 34L17 26 24 29 32 17 39 14" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="39" cy="14" r="3" fill="#fde68a"/>
+        <text x="58" y="22" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#1f2933">日前电价预测与申报辅助</text>
+        <text x="58" y="39" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280">最小闭环 Demo · 预测 / 校验 / 解读 / 确认 / 留痕</text>
       </svg>
-      <div>
+      <!-- 手机版 logo：紧凑方形图标（小尺寸下去掉置信带、加粗折线） -->
+      <svg class="logo-mobile" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电价预测徽标">
+        <defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5fb4"/><stop offset="1" stop-color="#0f9d8a"/></linearGradient></defs>
+        <rect width="48" height="48" rx="10" fill="url(#lgm)"/>
+        <path d="M9 34L17 26 24 29 32 17 39 14" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="39" cy="14" r="3.6" fill="#fde68a"/>
+      </svg>
+      <div class="brand-text sr-only">
         <h1>日前电价预测与申报辅助 · 最小闭环 Demo</h1>
         <div class="sub">输入 CSV → 基线预测+区间 → 规则校验 → LLM 解读 → 人工确认 → 全程留痕</div>
       </div>
