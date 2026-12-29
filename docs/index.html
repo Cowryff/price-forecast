@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>日前电价预测与申报辅助 · 最小闭环 Demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231a5fb4'/%3E%3Cstop offset='1' stop-color='%230f9d8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='11' fill='url(%23g)'/%3E%3Cpath d='M9 34L17 26 24 29 32 17 39 14' fill='none' stroke='%23ffffff' stroke-opacity='.28' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 34L17 26 24 29 32 17 39 14' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='39' cy='14' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f9;color:#1f2933;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55}
 a{color:#1a5fb4;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:18px 20px 60px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{display:block;flex:none;width:44px;height:44px}
+.logo-sm{display:inline-block;flex:none;width:26px;height:26px;vertical-align:-5px;margin-right:6px}
 h1{font-size:20px;margin:0}
 h2{font-size:15px;margin:0 0 8px}
 .sub{color:#6b7280;font-size:12px}
@@ -52,9 +56,18 @@ input[type=file]{font-size:12.5px}
 <div class="wrap">
 
   <div class="top">
-    <div>
-      <h1>日前电价预测与申报辅助 · 最小闭环 Demo</h1>
-      <div class="sub">输入 CSV → 基线预测+区间 → 规则校验 → LLM 解读 → 人工确认 → 全程留痕</div>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电价预测徽标">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5fb4"/><stop offset="1" stop-color="#0f9d8a"/></linearGradient></defs>
+        <rect width="48" height="48" rx="11" fill="url(#lg)"/>
+        <path d="M9 34L17 26 24 29 32 17 39 14" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 34L17 26 24 29 32 17 39 14" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="39" cy="14" r="3" fill="#fde68a"/>
+      </svg>
+      <div>
+        <h1>日前电价预测与申报辅助 · 最小闭环 Demo</h1>
+        <div class="sub">输入 CSV → 基线预测+区间 → 规则校验 → LLM 解读 → 人工确认 → 全程留痕</div>
+      </div>
     </div>
     <div class="sub">
       <a href="https://github.com/Cowryff/price-forecast">GitHub 仓库</a> &nbsp;·&nbsp;
@@ -84,7 +97,7 @@ input[type=file]{font-size:12.5px}
     <div class="card" style="padding-bottom:10px">
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
         <div>
-          <h1 style="margin:0"><span id="r-case"></span> <span class="sub" id="r-runid"></span></h1>
+          <h1 style="margin:0"><svg class="logo-sm" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a5fb4"/><stop offset="1" stop-color="#0f9d8a"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#lg2)"/><path d="M9 34L17 26 24 29 32 17 39 14" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 34L17 26 24 29 32 17 39 14" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39" cy="14" r="3" fill="#fde68a"/></svg><span id="r-case"></span> <span class="sub" id="r-runid"></span></h1>
           <div class="sub" id="r-meta"></div>
         </div>
         <div id="steps"></div>
