@@ -6,6 +6,36 @@ from html import escape as esc
 LEVEL_COLOR = {"critical": "#c0392b", "warn": "#d68910", "info": "#2c7fb8"}
 MODE_COLOR = {"strong": "#1e8449", "degraded": "#b9770e", "weak": "#c0392b", "blocked": "#7d3c98"}
 
+# 界面层一律中文；枚举值（strong/degraded/weak/blocked 等）只保留在日志与接口里，作为机器可读的主键
+MODE_ZH = {"strong": "强建议", "degraded": "降级建议", "weak": "弱建议·待接管", "blocked": "阻断·待接管"}
+ALERT_ZH = {
+    "R0-FATAL": "输入不可用", "R1-MISSING": "数据缺失", "R2-ANOMALY": "异常价格",
+    "R3-LOW-CONF": "置信度不足", "R4-WEATHER-MISSING": "气象缺失", "R5-POLICY-UNCOVERED": "政策未覆盖",
+}
+LLM_ZH = {"api": "大模型接口", "template": "本地规则模板", "template_fallback": "接口失败·已回退模板"}
+CASE_ZH = {
+    "normal": "正常：完整 10 天数据", "missing_weather": "异常1：缺失气象数据",
+    "low_confidence": "异常2：置信度低于阈值", "policy_uncovered": "异常3：规则库未覆盖政策",
+    "missing_price": "附加：电价缺失 20%（阻断）", "fatal_schema": "附加：缺少电价列（致命）",
+    "upload": "上传的 CSV", "adhoc": "临时运行", "cli": "命令行运行", "demo_cli": "命令行演示",
+}
+
+
+def mode_label(m: str) -> str:
+    return MODE_ZH.get(m, m)
+
+
+def alert_label(code: str) -> str:
+    """R4-WEATHER-MISSING -> R4 气象缺失（规则编号保留，便于对照日志与文档）"""
+    return f"{code.split('-')[0]} {ALERT_ZH[code]}" if code in ALERT_ZH else code
+
+
+def case_label(case: str) -> str:
+    key = case.replace("selftest_", "")
+    if key in CASE_ZH:
+        return ("自测 · " + CASE_ZH[key]) if case != key else CASE_ZH[key]
+    return case
+
 
 def _nice_range(vmin: float, vmax: float):
     span = max(vmax - vmin, 1.0)
@@ -121,12 +151,12 @@ def render_home(runs: list[dict], cases: dict) -> str:
         out = r.get("output", {})
         mode = out.get("suggestion_mode") or "blocked"
         conf = out.get("confidence")
-        codes = ", ".join(out.get("alert_codes") or []) or "—"
+        codes = "，".join(alert_label(c) for c in (out.get("alert_codes") or [])) or "—"
         rows.append(
             "<tr>"
             f'<td><a href="/run/{esc(r["run_id"])}">{esc(r["run_id"])}</a></td>'
-            f'<td>{esc(str(r.get("case", "")))}</td>'
-            f'<td>{_badge(mode, MODE_COLOR.get(mode, "#666"))}</td>'
+            f'<td>{esc(case_label(str(r.get("case", ""))))}</td>'
+            f'<td>{_badge(mode_label(mode), MODE_COLOR.get(mode, "#666"))}</td>'
             f'<td>{"" if conf is None else f"{conf:.3f}"}</td>'
             f'<td>{esc(codes)}</td>'
             f'<td>{esc(str(r.get("ts", "")))}</td>'
@@ -154,7 +184,7 @@ def render_home(runs: list[dict], cases: dict) -> str:
 </div>
 <div class="card">
 <h2>② 历史运行与证据</h2>
-<table><thead><tr><th>run_id</th><th>用例</th><th>建议模式</th><th>置信度</th><th>告警</th><th>时间</th></tr></thead>
+<table><thead><tr><th>运行编号</th><th>用例</th><th>建议模式</th><th>置信度</th><th>告警</th><th>时间</th></tr></thead>
 <tbody>{table}</tbody></table>
 </div>
 </div>
@@ -178,7 +208,7 @@ def render_run(result: dict) -> str:
 
     kpis = [
         ("置信度 / 阈值", f'{conf["score"]:.3f} <span class="sub">/ {conf["threshold"]}</span>' if conf else "—"),
-        ("建议模式", f'<span class="badge" style="background:{color}">{esc(mode)}</span>'),
+        ("建议模式", f'<span class="badge" style="background:{color}">{esc(mode_label(mode))}</span>'),
         ("缺失率", f'{inp.get("missing_rate", 0):.1%}<span class="sub"> / {inp.get("missing_rows", 0)} 点</span>' if inp else "—"),
         ("异常点 / 预警", f'{len(result.get("anomaly", {}).get("points", []))} <span class="sub">/ {len(result.get("alerts", []))} 条</span>'),
     ]
@@ -186,7 +216,7 @@ def render_run(result: dict) -> str:
 
     alerts_html = "".join(
         f'<div class="alert" style="border-left-color:{LEVEL_COLOR.get(a["level"], "#999")}">'
-        f'<span class="pill">{esc(a["code"])}</span><span>{esc(a["msg"])}</span></div>'
+        f'<span class="pill">{esc(alert_label(a["code"]))}</span><span>{esc(a["msg"])}</span></div>'
         for a in result["alerts"]
     ) or '<div class="sub">无告警</div>'
 
@@ -239,12 +269,14 @@ async function act(kind){{
                f'均价 {summ.get("mean_price", 0):.0f} · 峰值 {summ.get("peak_price", 0):.0f} · 谷值 {summ.get("valley_price", 0):.0f}') if fc else ""
 
     anchors = '<div class="step"><span>① 载入 {rows} 行</span><span>② 基线预测 96 点</span><span>③ 规则校验：命中 {n} 条告警</span><span>④ LLM 解读（{lm}）</span><span>⑤ 人工确认</span></div>'.format(
-        rows=inp.get("rows", 0), n=len(result["alerts"]), lm=llm_out.get("llm_mode", "—"))
+        rows=inp.get("rows", 0), n=len(result["alerts"]),
+        lm=LLM_ZH.get(llm_out.get("llm_mode"), "未执行"))
+    gated_txt = "—" if llm_out.get("gated") is None else ("是" if llm_out.get("gated") else "否")
 
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <title>{esc(result["case"])} · {esc(result["run_id"])}</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="top">
-  <div><h1>{esc(result["case"])} <span class="sub">· {esc(result["run_id"])}</span></h1>
+  <div><h1>{esc(case_label(result["case"]))} <span class="sub">· {esc(result["run_id"])}</span></h1>
   <div class="sub">{esc(result.get("input_file", ""))} · sha256:{esc(inp.get("sha256_16", "—"))} · {esc(inp.get("date_range", ""))}</div></div>
   <div><a href="/">← 返回演示台</a> &nbsp; <a href="/logs">日志</a></div>
 </div>
@@ -259,9 +291,9 @@ async function act(kind){{
   </div>
 </div>
 <div class="card"><h2>④ LLM 解读
-  <span class="pill">llm_mode={esc(llm_out.get("llm_mode", "—"))}</span>
-  <span class="pill">model={esc(llm_out.get("model", "—"))}</span>
-  <span class="pill">gated={esc(str(llm_out.get("gated", "—")))}</span></h2>
+  <span class="pill">解读方式：{esc(LLM_ZH.get(llm_out.get("llm_mode"), "未执行"))}</span>
+  <span class="pill">模型：{esc(llm_out.get("model", "—"))}</span>
+  <span class="pill">闸门改写草稿：{gated_txt}</span></h2>
   {('<div class="sub" style="margin-bottom:8px">API 调用失败已回退模板：' + esc(str(llm_out.get("fallback_reason", ""))) + '</div>') if llm_out.get("fallback_reason") else ""}
   <div class="grid2">
     <div><b>关键驱动因素</b><ul>{drivers}</ul></div>
@@ -273,6 +305,7 @@ async function act(kind){{
 </div>
 {conf_html}
 <div class="card"><h2>⑥ 留痕证据</h2>
+<div class="sub" style="margin-bottom:6px">下面日志为机器可读原文，字段名固定英文（ts / run_id / input / output / confidence / human_takeover_required / confirmation），便于程序检索与对账。</div>
 <table><tbody>
 <tr><th>result.json</th><td><code>{esc(_rel(result.get("files", {}).get("result_json", "")))}</code></td></tr>
 <tr><th>forecast_96.csv</th><td><code>{esc(_rel(result.get("files", {}).get("forecast_csv", "")))}</code></td></tr>

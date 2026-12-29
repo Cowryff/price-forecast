@@ -122,19 +122,33 @@ def logs():
                 continue
             out = e.get("output", {})
             ev = e.get("event", "run")
+            ev_zh = {"run": "运行", "human_action": "人工动作"}.get(ev, ev)
+            st_zh = {"ok": "成功", "fatal": "致命错误"}.get(e.get("status", ""), e.get("status", ""))
+            mode_val = out.get("suggestion_mode") or ""
+            if mode_val:
+                mode_txt = render.mode_label(mode_val)
+            else:
+                mode_txt = {"confirm": "人工确认采纳", "takeover": "转人工接管"}.get(out.get("action", ""), out.get("action", ""))
+            take = e.get("human_takeover_required")
+            take_zh = "—" if take is None else ("是" if take else "否")
+            conf = e.get("confirmation") or {}
+            cs = {"pending": "待确认", "confirmed": "已确认采纳", "taken_over": "已转人工接管"}.get(conf.get("status", ""), conf.get("status", ""))
+            conf_txt = f"{cs} · {conf.get('by') or '—'} · {conf.get('ts') or '—'}" if conf else "—"
             rows.append(
                 "<tr>"
-                f"<td>{e.get('ts', '')}</td><td>{ev}</td>"
+                f"<td>{e.get('ts', '')}</td><td>{ev_zh}</td>"
                 f"<td><a href='/run/{e.get('run_id', '')}'>{e.get('run_id', '')}</a></td>"
-                f"<td>{e.get('status', '')}</td>"
-                f"<td>{out.get('confidence', '')}</td><td>{out.get('suggestion_mode', out.get('action', ''))}</td>"
-                f"<td>{e.get('human_takeover_required', '')}</td>"
-                f"<td>{json.dumps(e.get('confirmation', {}), ensure_ascii=False)}</td>"
+                f"<td>{st_zh}</td>"
+                f"<td>{out.get('confidence', '')}</td><td>{mode_txt}</td>"
+                f"<td>{take_zh}</td>"
+                f"<td>{conf_txt}</td>"
                 "</tr>"
             )
     body = "".join(reversed(rows)) or '<tr><td colspan="8">暂无日志</td></tr>'
     return HTMLResponse(f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>日志</title>
-<style>{render.CSS}</style></head><body><div class="wrap"><div class="top"><h1>运行日志 <span class="sub">output/logs.jsonl</span></h1>
+<style>{render.CSS}</style></head><body><div class="wrap"><div class="top"><h1>运行日志 <span class="sub">output/logs.jsonl（每次运行 / 每次人工动作各一行）</span></h1>
 <a href="/">← 返回演示台</a></div><div class="card"><table>
-<thead><tr><th>时间</th><th>事件</th><th>run_id</th><th>状态</th><th>置信度</th><th>模式/动作</th><th>需人工接管</th><th>确认状态</th></tr></thead>
-<tbody>{body}</tbody></table></div></div></body></html>""")
+<thead><tr><th>时间</th><th>事件</th><th>运行编号</th><th>状态</th><th>置信度</th><th>模式/动作</th><th>需人工接管</th><th>确认状态</th></tr></thead>
+<tbody>{body}</tbody></table>
+<div class="sub" style="margin-top:10px">界面已中文化；日志原文里的枚举仍是英文（strong=强建议 / degraded=降级建议 / weak=弱建议 / blocked=阻断），供程序与自测脚本稳定检索，原文见 <code>output/logs.jsonl</code>。</div>
+</div></div></body></html>""")

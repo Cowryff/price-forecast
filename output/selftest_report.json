@@ -1,10 +1,10 @@
 {
-  "ts": "2026-12-29 16:24:15",
+  "ts": "2026-12-29 16:45:17",
   "cases": [
     {
       "case": "normal",
       "title": "正常：完整 10 天数据",
-      "run_id": "selftest_normal-20261229-162415",
+      "run_id": "selftest_normal-20261229-164517",
       "confidence": 0.91,
       "mode": "strong",
       "checks": [
@@ -51,15 +51,15 @@
       ],
       "pass": true,
       "files": {
-        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-162415/result.json",
-        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-162415/forecast_96.csv",
-        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-162415/log_entry.json"
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-164517/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-164517/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-164517/log_entry.json"
       }
     },
     {
       "case": "missing_weather",
       "title": "异常1：缺失气象数据",
-      "run_id": "selftest_missing_weather-20261229-162415",
+      "run_id": "selftest_missing_weather-20261229-164517",
       "confidence": 0.83,
       "mode": "degraded",
       "checks": [
@@ -96,15 +96,15 @@
       ],
       "pass": true,
       "files": {
-        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-162415/result.json",
-        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-162415/forecast_96.csv",
-        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-162415/log_entry.json"
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-164517/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-164517/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-164517/log_entry.json"
       }
     },
     {
       "case": "low_confidence",
       "title": "异常2：置信度低于阈值",
-      "run_id": "selftest_low_confidence-20261229-162415",
+      "run_id": "selftest_low_confidence-20261229-164518",
       "confidence": 0.68,
       "mode": "weak",
       "checks": [
@@ -146,15 +146,15 @@
       ],
       "pass": true,
       "files": {
-        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-162415/result.json",
-        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-162415/forecast_96.csv",
-        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-162415/log_entry.json"
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-164518/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-164518/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-164518/log_entry.json"
       }
     },
     {
       "case": "policy_uncovered",
       "title": "异常3：规则库未覆盖政策",
-      "run_id": "selftest_policy_uncovered-20261229-162415",
+      "run_id": "selftest_policy_uncovered-20261229-164518",
       "confidence": 0.91,
       "mode": "blocked",
       "checks": [
@@ -191,15 +191,15 @@
       ],
       "pass": true,
       "files": {
-        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-162415/result.json",
-        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-162415/forecast_96.csv",
-        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-162415/log_entry.json"
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-164518/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-164518/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-164518/log_entry.json"
       }
     },
     {
       "case": "missing_price",
       "title": "附加：电价缺失 20%（阻断）",
-      "run_id": "selftest_missing_price-20261229-162415",
+      "run_id": "selftest_missing_price-20261229-164518",
       "confidence": 0.665,
       "mode": "blocked",
       "checks": [
@@ -221,15 +221,15 @@
       ],
       "pass": true,
       "files": {
-        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-162415/result.json",
-        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-162415/forecast_96.csv",
-        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-162415/log_entry.json"
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-164518/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-164518/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-164518/log_entry.json"
       }
     },
     {
       "case": "fatal_schema",
       "title": "附加：缺少 price 列（致命）",
-      "run_id": "selftest_fatal_schema-20261229-162415",
+      "run_id": "selftest_fatal_schema-20261229-164518",
       "confidence": null,
       "mode": "blocked",
       "checks": [
@@ -251,44 +251,44 @@
         {
           "check": "失败也落盘证据",
           "pass": true,
-          "detail": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-162415/result.json"
+          "detail": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-164518/result.json"
         }
       ],
       "pass": true,
       "files": {
-        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-162415/result.json",
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-164518/result.json",
         "forecast_csv": "",
-        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-162415/log_entry.json"
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-164518/log_entry.json"
       }
     },
     {
       "case": "human_confirm",
       "title": "人工确认闭环",
-      "run_id": "selftest_normal-20261229-162415",
+      "run_id": "selftest_normal-20261229-164517",
       "confidence": null,
       "mode": "confirm",
       "checks": [
         {
           "check": "确认状态写回 result.json",
           "pass": true,
-          "detail": "{'status': 'confirmed', 'by': 'selftest', 'ts': '2026-12-29 16:24:15', 'note': '自测：人工确认采纳'}"
+          "detail": "{'status': 'confirmed', 'by': 'selftest', 'ts': '2026-12-29 16:45:18', 'note': '自测：人工确认采纳'}"
         },
         {
           "check": "日志追加一条 human_action",
           "pass": true,
-          "detail": "18 -> 19"
+          "detail": "51 -> 52"
         },
         {
           "check": "日志内容正确",
           "pass": true,
-          "detail": "{\"ts\": \"2026-12-29 16:24:15\", \"run_id\": \"selftest_normal-20261229-162415\", \"case\": \"selftest_normal\", \"event\": \"human_ac"
+          "detail": "{\"ts\": \"2026-12-29 16:45:18\", \"run_id\": \"selftest_normal-20261229-164517\", \"case\": \"selftest_normal\", \"event\": \"human_ac"
         }
       ],
       "pass": true,
       "files": {
-        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-162415/result.json",
-        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-162415/forecast_96.csv",
-        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-162415/log_entry.json"
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-164517/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-164517/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-164517/log_entry.json"
       }
     },
     {
@@ -301,7 +301,7 @@
         {
           "check": "日志条数覆盖全部运行（6 次运行 + 1 次人工动作）",
           "pass": true,
-          "detail": "12 -> 19"
+          "detail": "45 -> 52"
         },
         {
           "check": "日志字段齐备(input/output/置信度/接管标记)",
