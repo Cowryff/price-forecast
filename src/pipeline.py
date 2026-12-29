@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -11,7 +13,29 @@ import pandas as pd
 from . import forecast, llm, loader, rules
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_ROOT = ROOT / "output"
+
+
+def _pick_out_root() -> Path:
+    """优先写项目 output/；目录只读（云上只读镜像等）时自动回退到临时目录，保证应用不崩。"""
+    env = os.environ.get("PF_OUT_ROOT")
+    if env:
+        p = Path(env)
+        p.mkdir(parents=True, exist_ok=True)
+        return p
+    cand = ROOT / "output"
+    try:
+        cand.mkdir(parents=True, exist_ok=True)
+        probe = cand / ".write_test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        return cand
+    except OSError:
+        fb = Path(tempfile.gettempdir()) / "price-forecast-mvp-output"
+        fb.mkdir(parents=True, exist_ok=True)
+        return fb
+
+
+OUT_ROOT = _pick_out_root()
 LOG_PATH = OUT_ROOT / "logs.jsonl"
 
 

@@ -1,0 +1,34 @@
+{
+  "ts": "2026-12-29 16:24:15",
+  "run_id": "selftest_fatal_schema-20261229-162415",
+  "case": "selftest_fatal_schema",
+  "status": "fatal",
+  "input": {
+    "file": "/workspace/price-forecast-mvp/selftest/cases/fatal_schema.csv"
+  },
+  "output": {
+    "forecast_points": 0,
+    "target_date": null,
+    "confidence": null,
+    "confidence_threshold": null,
+    "suggestion_mode": "blocked",
+    "alert_codes": [
+      "R0-FATAL"
+    ],
+    "llm_mode": null,
+    "llm_gated": null
+  },
+  "human_takeover_required": true,
+  "confirmation": {
+    "status": "pending",
+    "by": null,
+    "ts": null,
+    "note": ""
+  },
+  "elapsed_ms": 1,
+  "files": {
+    "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-162415/result.json",
+    "forecast_csv": "",
+    "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-162415/log_entry.json"
+  }
+}

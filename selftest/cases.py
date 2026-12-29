@@ -24,8 +24,17 @@ CASES = {
 
 
 def build_cases(cases_dir: Path | None = None) -> dict:
-    d = Path(cases_dir or CASES_DIR)
-    d.mkdir(parents=True, exist_ok=True)
+    cand = Path(cases_dir or CASES_DIR)
+    try:
+        cand.mkdir(parents=True, exist_ok=True)
+        probe = cand / ".wtest"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        d = cand
+    except OSError:  # 只读环境（云上镜像）回退到临时目录
+        import tempfile
+        d = Path(tempfile.gettempdir()) / "price-forecast-mvp-cases"
+        d.mkdir(parents=True, exist_ok=True)
     out = {}
 
     df = gen(10, seed=42)

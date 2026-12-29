@@ -1,0 +1,32 @@
+{
+  "run_id": "selftest_fatal_schema-20261229-162415",
+  "case": "selftest_fatal_schema",
+  "created_at": "2026-12-29 16:24:15",
+  "input_file": "/workspace/price-forecast-mvp/selftest/cases/fatal_schema.csv",
+  "status": "fatal",
+  "fatal": "缺少必需列: ['price_cny_mwh']（无法预测）",
+  "alerts": [
+    {
+      "code": "R0-FATAL",
+      "level": "critical",
+      "msg": "缺少必需列: ['price_cny_mwh']（无法预测）"
+    }
+  ],
+  "suggestion_mode": "blocked",
+  "suggestion_label": "阻断：输入不可用",
+  "human_takeover_required": true,
+  "llm": null,
+  "forecast": null,
+  "confirmation": {
+    "status": "pending",
+    "by": null,
+    "ts": null,
+    "note": ""
+  },
+  "files": {
+    "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-162415/result.json",
+    "forecast_csv": "",
+    "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-162415/log_entry.json"
+  },
+  "elapsed_ms": 1
+}

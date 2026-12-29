@@ -274,14 +274,22 @@ async function act(kind){{
 {conf_html}
 <div class="card"><h2>⑥ 留痕证据</h2>
 <table><tbody>
-<tr><th>result.json</th><td><code>{esc(result.get("files", {}).get("result_json", ""))}</code></td></tr>
-<tr><th>forecast_96.csv</th><td><code>{esc(result.get("files", {}).get("forecast_csv", ""))}</code></td></tr>
+<tr><th>result.json</th><td><code>{esc(_rel(result.get("files", {}).get("result_json", "")))}</code></td></tr>
+<tr><th>forecast_96.csv</th><td><code>{esc(_rel(result.get("files", {}).get("forecast_csv", "")))}</code></td></tr>
 <tr><th>日志条目</th><td><pre>{log_json}</pre></td></tr>
 </tbody></table></div>
 </div></body></html>"""
 
 
 def _log_path(result: dict):
-    p = result.get("files", {}).get("log_entry")
     from pathlib import Path
-    return Path(p) if p else None
+
+    from . import pipeline
+    return pipeline.OUT_ROOT / "runs" / result["run_id"] / "log_entry.json"
+
+
+def _rel(p: str) -> str:
+    """把绝对路径收敛成项目内相对路径，页面换机器也能对上。"""
+    from pathlib import Path
+    root = str(Path(__file__).resolve().parent.parent) + "/"
+    return str(p).replace(root, "") if p else ""

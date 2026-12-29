@@ -16,8 +16,24 @@ from src import pipeline, render  # noqa: E402
 from cases import CASES, build_cases  # noqa: E402
 
 app = FastAPI(title="电价申报辅助 MVP")
-UPLOAD_DIR = ROOT / "data" / "uploads"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _upload_dir() -> Path:
+    import tempfile
+    d = ROOT / "data" / "uploads"
+    try:
+        d.mkdir(parents=True, exist_ok=True)
+        probe = d / ".wtest"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        return d
+    except OSError:
+        fb = Path(tempfile.gettempdir()) / "price-forecast-mvp-uploads"
+        fb.mkdir(parents=True, exist_ok=True)
+        return fb
+
+
+UPLOAD_DIR = _upload_dir()
 
 
 def _all_runs() -> list[dict]:
