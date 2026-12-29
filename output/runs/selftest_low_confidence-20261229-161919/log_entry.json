@@ -1,0 +1,47 @@
+{
+  "ts": "2026-12-29 16:19:19",
+  "run_id": "selftest_low_confidence-20261229-161919",
+  "case": "selftest_low_confidence",
+  "status": "ok",
+  "input": {
+    "rows": 288,
+    "expected_rows": 288,
+    "days": 3,
+    "date_range": "2025-06-02 ~ 2025-06-04",
+    "sha256_16": "6635f502f13323e6",
+    "missing_rows": 0,
+    "missing_rate": 0.0,
+    "weather_available": true,
+    "weather_cols_present": [
+      "temp_c",
+      "wind_ms",
+      "solar_wm2"
+    ],
+    "notes": []
+  },
+  "output": {
+    "forecast_points": 96,
+    "target_date": "2025-06-05",
+    "confidence": 0.68,
+    "confidence_threshold": 0.75,
+    "suggestion_mode": "weak",
+    "alert_codes": [
+      "R3-LOW-CONF"
+    ],
+    "llm_mode": "template",
+    "llm_gated": true
+  },
+  "human_takeover_required": true,
+  "confirmation": {
+    "status": "pending",
+    "by": null,
+    "ts": null,
+    "note": ""
+  },
+  "elapsed_ms": 16,
+  "files": {
+    "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-161919/result.json",
+    "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-161919/forecast_96.csv",
+    "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-161919/log_entry.json"
+  }
+}

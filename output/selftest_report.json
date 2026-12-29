@@ -1,0 +1,323 @@
+{
+  "ts": "2026-12-29 16:19:19",
+  "cases": [
+    {
+      "case": "normal",
+      "title": "正常：完整 10 天数据",
+      "run_id": "selftest_normal-20261229-161919",
+      "confidence": 0.91,
+      "mode": "strong",
+      "checks": [
+        {
+          "check": "status=ok",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "check": "置信度 >= 阈值 0.75",
+          "pass": true,
+          "detail": "conf=0.91"
+        },
+        {
+          "check": "建议模式 strong",
+          "pass": true,
+          "detail": "strong"
+        },
+        {
+          "check": "无告警",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "check": "输出 96 点",
+          "pass": true,
+          "detail": "96"
+        },
+        {
+          "check": "区间包含预测值",
+          "pass": true,
+          "detail": "True"
+        },
+        {
+          "check": "生成申报建议草稿",
+          "pass": true,
+          "detail": "建议草稿：目标日（2025-06-12）峰段（20:00 前后）按不高于 481 元/MWh 申报，谷段（03:00 前"
+        },
+        {
+          "check": "不强制人工接管",
+          "pass": true,
+          "detail": "False"
+        }
+      ],
+      "pass": true,
+      "files": {
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-161919/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-161919/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-161919/log_entry.json"
+      }
+    },
+    {
+      "case": "missing_weather",
+      "title": "异常1：缺失气象数据",
+      "run_id": "selftest_missing_weather-20261229-161919",
+      "confidence": 0.83,
+      "mode": "degraded",
+      "checks": [
+        {
+          "check": "status=ok（降级但可跑）",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "check": "识别气象缺失",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "check": "告警 R4-WEATHER-MISSING",
+          "pass": true,
+          "detail": "['R4-WEATHER-MISSING']"
+        },
+        {
+          "check": "置信度下降",
+          "pass": true,
+          "detail": "0.83 < 0.91"
+        },
+        {
+          "check": "降级建议/弱建议（非 strong）",
+          "pass": true,
+          "detail": "degraded"
+        },
+        {
+          "check": "仍输出 96 点",
+          "pass": true,
+          "detail": "96"
+        }
+      ],
+      "pass": true,
+      "files": {
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-161919/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-161919/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_missing_weather-20261229-161919/log_entry.json"
+      }
+    },
+    {
+      "case": "low_confidence",
+      "title": "异常2：置信度低于阈值",
+      "run_id": "selftest_low_confidence-20261229-161919",
+      "confidence": 0.68,
+      "mode": "weak",
+      "checks": [
+        {
+          "check": "status=ok",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "check": "置信度 < 阈值 0.75",
+          "pass": true,
+          "detail": "conf=0.68"
+        },
+        {
+          "check": "建议模式 weak",
+          "pass": true,
+          "detail": "weak"
+        },
+        {
+          "check": "要求人工接管",
+          "pass": true,
+          "detail": "True"
+        },
+        {
+          "check": "告警 R3-LOW-CONF",
+          "pass": true,
+          "detail": "['R3-LOW-CONF']"
+        },
+        {
+          "check": "草稿不含强建议",
+          "pass": true,
+          "detail": "【弱建议·不建议自动申报】置信度 0.680 低于阈值 0.75，仅可参考区间：均价 336 元/MWh，区间 250~423 元/MWh。"
+        },
+        {
+          "check": "LLM 输出被闸门拦截",
+          "pass": true,
+          "detail": "True"
+        }
+      ],
+      "pass": true,
+      "files": {
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-161919/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-161919/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_low_confidence-20261229-161919/log_entry.json"
+      }
+    },
+    {
+      "case": "policy_uncovered",
+      "title": "异常3：规则库未覆盖政策",
+      "run_id": "selftest_policy_uncovered-20261229-161919",
+      "confidence": 0.91,
+      "mode": "blocked",
+      "checks": [
+        {
+          "check": "status=ok",
+          "pass": true,
+          "detail": "ok"
+        },
+        {
+          "check": "识别未覆盖政策",
+          "pass": true,
+          "detail": "{'covered': ['分时电价'], 'uncovered': ['容量电价'], 'kb_version': 'v0.1', 'kb_size': 5}"
+        },
+        {
+          "check": "告警 R5-POLICY-UNCOVERED",
+          "pass": true,
+          "detail": "['R5-POLICY-UNCOVERED']"
+        },
+        {
+          "check": "建议模式 blocked",
+          "pass": true,
+          "detail": "blocked"
+        },
+        {
+          "check": "要求人工接管",
+          "pass": true,
+          "detail": "True"
+        },
+        {
+          "check": "不生成强建议（仅告警文案）",
+          "pass": true,
+          "detail": "【已阻断·不生成申报建议】规则库未覆盖政策: ['容量电价']；不自动生成申报建议，需人工确认。请人工确认政策口径后再申报。"
+        }
+      ],
+      "pass": true,
+      "files": {
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-161919/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-161919/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_policy_uncovered-20261229-161919/log_entry.json"
+      }
+    },
+    {
+      "case": "missing_price",
+      "title": "附加：电价缺失 20%（阻断）",
+      "run_id": "selftest_missing_price-20261229-161919",
+      "confidence": 0.665,
+      "mode": "blocked",
+      "checks": [
+        {
+          "check": "缺失率 >= 15%",
+          "pass": true,
+          "detail": "0.2094"
+        },
+        {
+          "check": "R1 升级为 critical",
+          "pass": true,
+          "detail": "[('R1-MISSING', 'critical'), ('R3-LOW-CONF', 'critical')]"
+        },
+        {
+          "check": "建议模式 blocked",
+          "pass": true,
+          "detail": "blocked"
+        }
+      ],
+      "pass": true,
+      "files": {
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-161919/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-161919/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-161919/log_entry.json"
+      }
+    },
+    {
+      "case": "fatal_schema",
+      "title": "附加：缺少 price 列（致命）",
+      "run_id": "selftest_fatal_schema-20261229-161919",
+      "confidence": null,
+      "mode": "blocked",
+      "checks": [
+        {
+          "check": "status=fatal",
+          "pass": true,
+          "detail": "fatal"
+        },
+        {
+          "check": "告警 R0-FATAL",
+          "pass": true,
+          "detail": "['R0-FATAL']"
+        },
+        {
+          "check": "建议模式 blocked",
+          "pass": true,
+          "detail": "blocked"
+        },
+        {
+          "check": "失败也落盘证据",
+          "pass": true,
+          "detail": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-161919/result.json"
+        }
+      ],
+      "pass": true,
+      "files": {
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-161919/result.json",
+        "forecast_csv": "",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_fatal_schema-20261229-161919/log_entry.json"
+      }
+    },
+    {
+      "case": "human_confirm",
+      "title": "人工确认闭环",
+      "run_id": "selftest_normal-20261229-161919",
+      "confidence": null,
+      "mode": "confirm",
+      "checks": [
+        {
+          "check": "确认状态写回 result.json",
+          "pass": true,
+          "detail": "{'status': 'confirmed', 'by': 'selftest', 'ts': '2026-12-29 16:19:19', 'note': '自测：人工确认采纳'}"
+        },
+        {
+          "check": "日志追加一条 human_action",
+          "pass": true,
+          "detail": "6 -> 7"
+        },
+        {
+          "check": "日志内容正确",
+          "pass": true,
+          "detail": "{\"ts\": \"2026-12-29 16:19:19\", \"run_id\": \"selftest_normal-20261229-161919\", \"case\": \"selftest_normal\", \"event\": \"human_ac"
+        }
+      ],
+      "pass": true,
+      "files": {
+        "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-161919/result.json",
+        "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-161919/forecast_96.csv",
+        "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_normal-20261229-161919/log_entry.json"
+      }
+    },
+    {
+      "case": "logging",
+      "title": "日志留痕",
+      "run_id": "-",
+      "confidence": null,
+      "mode": "-",
+      "checks": [
+        {
+          "check": "日志条数覆盖全部运行（6 次运行 + 1 次人工动作）",
+          "pass": true,
+          "detail": "0 -> 7"
+        },
+        {
+          "check": "日志字段齐备(input/output/置信度/接管标记)",
+          "pass": true,
+          "detail": "True"
+        }
+      ],
+      "pass": true,
+      "files": {}
+    }
+  ],
+  "summary": {
+    "total_cases": 8,
+    "passed_cases": 8,
+    "total_checks": 39,
+    "passed_checks": 39,
+    "result": "ALL PASS"
+  }
+}

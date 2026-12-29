@@ -1,0 +1,50 @@
+{
+  "ts": "2026-12-29 16:19:19",
+  "run_id": "selftest_missing_price-20261229-161919",
+  "case": "selftest_missing_price",
+  "status": "ok",
+  "input": {
+    "rows": 960,
+    "expected_rows": 960,
+    "days": 10,
+    "date_range": "2025-06-02 ~ 2025-06-11",
+    "sha256_16": "e2722dc2ed561f2e",
+    "missing_rows": 201,
+    "missing_rate": 0.2094,
+    "weather_available": true,
+    "weather_cols_present": [
+      "temp_c",
+      "wind_ms",
+      "solar_wm2"
+    ],
+    "notes": [
+      "price 空值 201 个"
+    ]
+  },
+  "output": {
+    "forecast_points": 96,
+    "target_date": "2025-06-12",
+    "confidence": 0.665,
+    "confidence_threshold": 0.75,
+    "suggestion_mode": "blocked",
+    "alert_codes": [
+      "R1-MISSING",
+      "R3-LOW-CONF"
+    ],
+    "llm_mode": "template",
+    "llm_gated": true
+  },
+  "human_takeover_required": true,
+  "confirmation": {
+    "status": "pending",
+    "by": null,
+    "ts": null,
+    "note": ""
+  },
+  "elapsed_ms": 18,
+  "files": {
+    "result_json": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-161919/result.json",
+    "forecast_csv": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-161919/forecast_96.csv",
+    "log_entry": "/workspace/price-forecast-mvp/output/runs/selftest_missing_price-20261229-161919/log_entry.json"
+  }
+}

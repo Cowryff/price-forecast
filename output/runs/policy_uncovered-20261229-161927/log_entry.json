@@ -1,0 +1,47 @@
+{
+  "ts": "2026-12-29 16:19:27",
+  "run_id": "policy_uncovered-20261229-161927",
+  "case": "policy_uncovered",
+  "status": "ok",
+  "input": {
+    "rows": 960,
+    "expected_rows": 960,
+    "days": 10,
+    "date_range": "2025-06-02 ~ 2025-06-11",
+    "sha256_16": "1cb6b12072f5fffc",
+    "missing_rows": 0,
+    "missing_rate": 0.0,
+    "weather_available": true,
+    "weather_cols_present": [
+      "temp_c",
+      "wind_ms",
+      "solar_wm2"
+    ],
+    "notes": []
+  },
+  "output": {
+    "forecast_points": 96,
+    "target_date": "2025-06-12",
+    "confidence": 0.91,
+    "confidence_threshold": 0.75,
+    "suggestion_mode": "blocked",
+    "alert_codes": [
+      "R5-POLICY-UNCOVERED"
+    ],
+    "llm_mode": "template",
+    "llm_gated": true
+  },
+  "human_takeover_required": true,
+  "confirmation": {
+    "status": "pending",
+    "by": null,
+    "ts": null,
+    "note": ""
+  },
+  "elapsed_ms": 17,
+  "files": {
+    "result_json": "/workspace/price-forecast-mvp/output/runs/policy_uncovered-20261229-161927/result.json",
+    "forecast_csv": "/workspace/price-forecast-mvp/output/runs/policy_uncovered-20261229-161927/forecast_96.csv",
+    "log_entry": "/workspace/price-forecast-mvp/output/runs/policy_uncovered-20261229-161927/log_entry.json"
+  }
+}
